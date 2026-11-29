@@ -59,7 +59,17 @@ const education = [
   },
 ];
 
-const scholarships = [
+const honors = [
+  {
+    year: "2026",
+    level: "International Exchange Award",
+    detail: "Xi’an Jiaotong University",
+  },
+  {
+    year: "2026",
+    level: "National Scholarship",
+    detail: "Ministry of Education",
+  },
   {
     year: "2025",
     level: "Third-Class Scholarship",
@@ -274,12 +284,12 @@ const readings = writingOrder
         </ul>
       </section>
 
-      <!-- ===================== Scholarships ===================== -->
+      <!-- ===================== Honors ===================== -->
       <section class="sec">
-        <h2>Scholarships</h2>
+        <h2>Honors</h2>
         <ul class="list">
           {
-            scholarships.map(item => (
+            honors.map(item => (
               <li class="item honor">
                 <span class="text">
                   <span class="bullet" aria-hidden="true">

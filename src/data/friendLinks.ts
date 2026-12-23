@@ -27,7 +27,7 @@ export const commonLinks: FriendLink[] = [
   {
     name: "Danny's Blog",
     desc: "Cogito, ergo sum.",
-    url: "https://dannyshi.pages.dev/",
+    url: "https://1scq.github.io/",
     avatar: "https://dannyshi.pages.dev/head.jpg",
     rss: "https://dannyshi.pages.dev/rss.xml",
   },

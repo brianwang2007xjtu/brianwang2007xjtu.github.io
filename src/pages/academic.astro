@@ -62,6 +62,11 @@ const education = [
 const honors = [
   {
     year: "2026",
+    level: "Outstanding Student Leader",
+    detail: "Xi’an Jiaotong University",
+  },
+  {
+    year: "2026",
     level: "International Exchange Award",
     detail: "Xi’an Jiaotong University",
   },
@@ -136,6 +141,40 @@ const readings = writingOrder
       .slice(0, 7)
       .replace("-", "."),
   }));
+
+const findPostHref = (slug: string) => {
+  const post = allPosts.find(p => normalize(p.id) === slug);
+  return post
+    ? getPostUrl(post.id, post.filePath, config.site.lang)
+    : `/posts/${slug}/`;
+};
+
+const talks = [
+  {
+    topic: "Scaling Latent Reasoning: Ouro and the Depth of a Computation",
+    entries: [
+      {
+        date: "12/2026",
+        venue: "Paper Reading Session",
+        desc: "shared views on looped language models (Ouro), latent recurrence, and adaptive depth of computation in world models.",
+        slidesHref: findPostHref("scaling-latent-reasoning"),
+        pdfHref: "/papers/scaling-latent-reasoning.pdf",
+      },
+    ],
+  },
+  {
+    topic: "Injecting Inductive Biases into JEPA: From LeJEPA to LeHami",
+    entries: [
+      {
+        date: "11/2026",
+        venue: "Group Talk",
+        desc: "shared views on principled representation regularization in LeJEPA and symplectic latent dynamics in LeHami for world models.",
+        slidesHref: findPostHref("jepa-inductive-bias"),
+        pdfHref: "/papers/injecting-inductive-biases-into-jepa.pdf",
+      },
+    ],
+  },
+];
 ---
 
 <Layout
@@ -332,8 +371,48 @@ const readings = writingOrder
         </ul>
       </section>
 
+      <!-- ===================== Invited talks ===================== -->
+      <section class="sec" id="talks">
+        <h2>Invited Talks</h2>
+        <div class="talk-list">
+          {
+            talks.map(group => (
+              <div class="talk-group">
+                <div class="talk-topic">
+                  <span class="bullet" aria-hidden="true">
+                    •
+                  </span>
+                  {group.topic}
+                </div>
+                <ul class="talk-entries">
+                  {group.entries.map(entry => (
+                    <li class="talk-entry">
+                      <span class="talk-date">{entry.date}</span>
+                      <span class="talk-desc">
+                        <strong>{entry.venue}</strong>, {entry.desc}{" "}
+                        <a class="talk-link" href={entry.slidesHref}>
+                          [Slides]
+                        </a>{" "}
+                        <a
+                          class="talk-link"
+                          href={entry.pdfHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          [PDF]
+                        </a>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
       <p class="colophon">
-        © Feiran Wang · Last updated Sep. 2026 ·
+        © Feiran Wang · Last updated Dec. 2026 ·
         <a class="nw" href="/cv.pdf">Full CV (PDF)</a>
       </p>
     </div>
@@ -694,6 +773,88 @@ const readings = writingOrder
     content: "·";
     margin-right: 0.45rem;
     color: color-mix(in oklab, var(--muted-foreground) 55%, transparent);
+  }
+
+  /* ---- talks ---- */
+  .talk-list {
+    margin-top: 0.25rem;
+  }
+
+  .talk-group {
+    padding: 0.65rem 0;
+    border-bottom: 1px solid color-mix(in oklab, var(--border) 55%, transparent);
+  }
+
+  .talk-topic {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--foreground);
+    margin-bottom: 0.35rem;
+  }
+
+  .talk-entries {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .talk-entry {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+    padding: 0.28rem 0.45rem;
+    margin: 0 -0.45rem;
+    border-radius: 0.3rem;
+    transition: background-color 0.14s ease;
+  }
+
+  .talk-entry:hover {
+    background: color-mix(in oklab, var(--foreground) 4%, transparent);
+  }
+
+  .talk-date {
+    flex: none;
+    padding: 0.1rem 0.42rem;
+    border: 1px solid var(--border);
+    border-radius: 0.25rem;
+    background: color-mix(in oklab, var(--muted) 75%, transparent);
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    line-height: 1.35;
+    color: var(--muted-foreground);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .talk-desc {
+    min-width: 0;
+    font-size: 0.9063rem;
+    line-height: 1.6;
+    color: var(--muted-foreground);
+    text-wrap: pretty;
+  }
+
+  .talk-desc strong {
+    font-weight: 600;
+    color: var(--foreground);
+  }
+
+  .talk-link {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--link);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--link) 35%, transparent);
+    text-underline-offset: 3px;
+    white-space: nowrap;
+  }
+
+  .talk-link:hover {
+    text-decoration-color: var(--link);
   }
 
   /* ---- links ---- */

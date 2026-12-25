@@ -87,7 +87,7 @@ const competitions = [
     year: "2026",
     level: "Excellence Award",
     detail:
-      "Intelligent Vehicles Future Challenge (IVFC), Online Simulation (3/50 Prelims, 14/24 Finals)",
+      "Intelligent Vehicles Future Challenge (IVFC), Online Simulation (14/50)",
   },
   {
     year: "2026",
@@ -155,7 +155,28 @@ const findPostHref = (slug: string) => {
     : `/posts/${slug}/`;
 };
 
-const talks = [
+type TalkEntry = {
+  date: string;
+  prefix?: string;
+  venue: string;
+  desc: string;
+  slidesHref?: string;
+  pdfHref?: string;
+};
+
+const talks: { topic: string; entries: TalkEntry[] }[] = [
+  {
+    topic: "World Models: How We Anticipate the Consequences of Our Actions",
+    entries: [
+      {
+        date: "12/2026",
+        prefix: "Course Presentation of Cognitive Psychology at ",
+        venue: "Xi’an Jiaotong University",
+        desc: "shared slides connecting cognitive maps and mental simulation in cognitive psychology with AI world models (DreamerV3, V-JEPA 2-AC) for prediction, transfer, and planning.",
+        slidesHref: "/papers/world-models-cognitive-psychology.pdf",
+      },
+    ],
+  },
   {
     topic: "Scaling Latent Reasoning: Ouro and the Depth of a Computation",
     entries: [
@@ -395,18 +416,42 @@ const talks = [
                     <li class="talk-entry">
                       <span class="talk-date">{entry.date}</span>
                       <span class="talk-desc">
-                        <strong>{entry.venue}</strong>, {entry.desc}{" "}
-                        <a class="talk-link" href={entry.slidesHref}>
-                          [Slides]
-                        </a>{" "}
-                        <a
-                          class="talk-link"
-                          href={entry.pdfHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          [PDF]
-                        </a>
+                        {entry.prefix}
+                        <strong>{entry.venue}</strong>, {entry.desc}
+                        {entry.slidesHref && (
+                          <>
+                            {" "}
+                            <a
+                              class="talk-link"
+                              href={entry.slidesHref}
+                              target={
+                                entry.slidesHref.endsWith(".pdf")
+                                  ? "_blank"
+                                  : undefined
+                              }
+                              rel={
+                                entry.slidesHref.endsWith(".pdf")
+                                  ? "noopener noreferrer"
+                                  : undefined
+                              }
+                            >
+                              [Slides]
+                            </a>
+                          </>
+                        )}
+                        {entry.pdfHref && (
+                          <>
+                            {" "}
+                            <a
+                              class="talk-link"
+                              href={entry.pdfHref}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              [PDF]
+                            </a>
+                          </>
+                        )}
                       </span>
                     </li>
                   ))}
